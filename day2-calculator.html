@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Calculator</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif;
+            max-width: 600px; 
+            margin: 50px auto; 
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .calc-container {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        input { 
+            width: 100px; 
+            padding: 10px; 
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button { 
+            background: #4CAF50; 
+            color: white; 
+            padding: 12px 20px; 
+            border: none; 
+            border-radius: 8px; 
+            font-size: 14px; 
+            margin: 5px; 
+            cursor: pointer;
+        }
+        button:hover { background: #45a049; }
+        .result { 
+            background: rgba(0,0,0,0.3); 
+            padding: 15px; 
+            border-radius: 8px; 
+            margin: 15px 0; 
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="calc-container">
+        <h1>🧮 My Personal Calculator</h1>
+        
+        <!-- Basic Math -->
+        <h3>Basic Math</h3>
+        <input type="number" id="num1" placeholder="First number">
+        <input type="number" id="num2" placeholder="Second number">
+        <br>
+        <button onclick="add()">➕ Add</button>
+        <button onclick="multiply()">✖️ Multiply</button>
+        <button onclick="divide()">➗ Divide</button>
+        
+        <!-- Personal Calculators -->
+        <h3>Personal Calculators</h3>
+        <button onclick="calculateAge()">🎂 Days I've Been Alive</button>
+        <button onclick="calculateSavings()">💰 Savings Goal Progress</button>
+        <button onclick="calculateLearning()">📚 Learning Hours Left</button>
+        
+        <div id="result" class="result">
+            Click a button to calculate something!
+        </div>
+    </div>
+
+    <script>
+        // YOUR PERSONAL DATA - Customize these!
+        const myBirthYear = 1997; // Change this
+        const mySavingsGoal = 166000; // Change this 
+        const currentSavings = 100; // Change this
+        const monthlyIncome = 30000; // Change this
+
+        function add() {
+            const num1 = parseFloat(document.getElementById('num1').value);
+            const num2 = parseFloat(document.getElementById('num2').value);
+            
+            // TODO: Add error checking here
+            if (isNaN(num1) || isNaN(num2)) {
+                showResult("Please enter valid numbers!");
+                return;
+            }
+            
+            const result = num1 + num2;
+            showResult(`${num1} + ${num2} = ${result}`);
+        }
+
+        function multiply() {
+            const num1 = parseFloat(document.getElementById('num1').value);
+    const num2 = parseFloat(document.getElementById('num2').value);
+    
+    if (isNaN(num1) || isNaN(num2)) {
+        showResult("Please enter valid numbers!");
+        return;
+    }
+    
+    const result = num1 * num2;  // This is the only line different from add()
+    showResult(`${num1} × ${num2} = ${result}`);
+        }
+
+        function divide() {
+    const num1 = parseFloat(document.getElementById('num1').value);
+    const num2 = parseFloat(document.getElementById('num2').value);
+    
+    if (isNaN(num1) || isNaN(num2)) {
+        showResult("Please enter valid numbers!");
+        return;
+    }
+    
+    // Check for division by zero!
+    if (num2 === 0) {
+        showResult("Cannot divide by zero! 🚫");
+        return;
+    }
+    
+    const result = num1 / num2;
+    showResult(`${num1} ÷ ${num2} = ${result}`);
+}
+
+        function calculateAge() {
+            // TODO: You complete this!
+            const currentYear = 2025;
+            const age = currentYear - myBirthYear;
+            const daysAlive = age * 365; // Approximate
+            
+            showResult(`You've been alive for approximately ${daysAlive} days! 🎉`);
+        }
+
+        function calculateSavings() {
+    const stillNeed = mySavingsGoal - currentSavings;
+    const monthsToGoal = Math.ceil(stillNeed / (monthlyIncome * 1)); // Assuming you save 100% of income
+    
+    const result = `
+        💰 Savings Progress:<br>
+        Goal: $${mySavingsGoal}<br>
+        Current: $${currentSavings}<br>
+        Still need: $${stillNeed}<br>
+        Months to goal: ${monthsToGoal} months (saving 20% of income)
+    `;
+    
+    showResult(result);
+}
+
+        function calculateLearning() {
+    const hoursPerDay = 4; // Hours you study daily
+    const totalHoursNeeded = 1000; // Hours to become proficient
+    const hoursCompleted = 2 * 4; // 2 days × 4 hours (you're on day 2!)
+    
+    const hoursLeft = totalHoursNeeded - hoursCompleted;
+    const daysLeft = Math.ceil(hoursLeft / hoursPerDay);
+    const weeksLeft = Math.ceil(daysLeft / 7);
+    
+    const result = `
+        📚 Learning Progress:<br>
+        Hours completed: ${hoursCompleted}<br>
+        Hours remaining: ${hoursLeft}<br>
+        Days left: ${daysLeft} days<br>
+        That's about ${weeksLeft} weeks!<br>
+        🎯 You're ${((hoursCompleted/totalHoursNeeded)*100).toFixed(1)}% to expert level!
+    `;
+    
+    showResult(result);
+}
+
+        function showResult(message) {
+            document.getElementById('result').innerHTML = message;
+            console.log("Calculation result:", message);
+        }
+
+        // Welcome message
+        console.log("🧮 Personal Calculator loaded!");
+        console.log("Your turn to write some functions!");
+    </script>
+</body>
+</html>

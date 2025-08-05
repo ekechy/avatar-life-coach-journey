@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 2 - JavaScript Power-Up</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 900px; 
+            margin: 0 auto; 
+            padding: 20px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            margin: 20px 0;
+        }
+        button { 
+            background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+            color: white; 
+            padding: 12px 24px; 
+            border: none; 
+            border-radius: 25px; 
+            font-size: 14px; 
+            margin: 8px; 
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        button:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        .output { 
+            background: rgba(0,0,0,0.3); 
+            padding: 20px; 
+            border-radius: 10px; 
+            margin: 15px 0; 
+            font-family: 'Courier New', monospace;
+            border-left: 4px solid #4ECDC4;
+        }
+        .highlight { 
+            background: rgba(255,255,0,0.2); 
+            padding: 2px 6px; 
+            border-radius: 4px; 
+        }
+        h2 { color: #4ECDC4; }
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #FF6B6B, #4ECDC4);
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <h1>🚀 Day 2: JavaScript Power-Up</h1>
+    <div class="progress-bar">
+        <div class="progress-fill" style="width: 2.2%"></div>
+    </div>
+    <p>Day 2 of 90 | Building: Functions, Arrays & Loops</p>
+    
+    <div class="container">
+        <h2>🎯 Today's Challenges</h2>
+        <button onclick="learnFunctions()">📦 Master Functions</button>
+        <button onclick="exploreArrays()">📋 Explore Arrays</button>
+        <button onclick="practiceLoops()">🔄 Practice Loops</button>
+        <button onclick="buildGoalTracker()">🎯 Build Goal Tracker</button>
+        <button onclick="showProgress()">📊 Show My Progress</button>
+    </div>
+    
+    <div id="output" class="output">
+        Click a button above to start learning! 🎮
+    </div>
+    
+    <script>
+        // Day 2 Learning Variables
+        const studentName = "Erekle"; // Change this to your name!
+        const currentDay = 2;
+        const totalDays = 90;
+        let skillsLearned = ["Variables", "Console.log", "Basic Functions", "HTML Integration"];
+        let todaysGoals = [];
+        
+        // Welcome message
+        console.log("=== DAY 2 BOOTCAMP ===");
+        console.log(`Welcome back, ${studentName}!`);
+        console.log(`Progress: Day ${currentDay} of ${totalDays}`);
+        
+        function learnFunctions() {
+            console.log("🔥 LEARNING FUNCTIONS!");
+            
+            // Different types of functions
+            
+            // 1. Function Declaration
+            function greetStudent(name) {
+                return `Hello, ${name}! Ready to code today?`;
+            }
+            
+            // 2. Function with multiple parameters
+            function calculateProgress(current, total) {
+                const percentage = Math.round((current / total) * 100);
+                return `You're ${percentage}% through your journey!`;
+            }
+            
+            // 3. Function that returns an object
+            function createSkillReport() {
+                return {
+                    name: studentName,
+                    day: currentDay,
+                    skillsCount: skillsLearned.length,
+                    nextMilestone: "React.js in 2 weeks",
+                    motivation: "You're building real developer skills!"
+                };
+            }
+            
+            // Use the functions
+            const greeting = greetStudent(studentName);
+            const progress = calculateProgress(currentDay, totalDays);
+            const report = createSkillReport();
+            
+            const result = `
+                <h3>📦 Functions Mastery</h3>
+                <p><strong>Function 1 (Simple):</strong> ${greeting}</p>
+                <p><strong>Function 2 (Calculation):</strong> ${progress}</p>
+                <p><strong>Function 3 (Object Return):</strong></p>
+                <ul>
+                    <li>Student: ${report.name}</li>
+                    <li>Current Day: ${report.day}</li>
+                    <li>Skills Learned: ${report.skillsCount}</li>
+                    <li>Next Milestone: ${report.nextMilestone}</li>
+                    <li class="highlight">${report.motivation}</li>
+                </ul>
+                <p>🎉 Functions let you write code once and use it everywhere!</p>
+            `;
+            
+            document.getElementById('output').innerHTML = result;
+            
+            // Add to skills
+            if (!skillsLearned.includes("Functions")) {
+                skillsLearned.push("Functions");
+            }
+        }
+        
+        function exploreArrays() {
+            console.log("📋 EXPLORING ARRAYS!");
+            
+            // Different ways to work with arrays
+            const codingSkills = ["HTML", "CSS", "JavaScript", "Problem Solving"];
+            const learningHours = [2, 3, 4, 3.5, 5]; // Hours per day
+            const futureSkills = ["React", "Node.js", "Databases", "AI APIs"];
+            
+            // Array methods
+            const allSkills = codingSkills.concat(futureSkills);
+            const skillsWithProgress = codingSkills.map(skill => `✅ ${skill}`);
+            const advancedSkills = futureSkills.map(skill => `🔜 ${skill}`);
+            
+            // Array calculations
+            const totalHours = learningHours.reduce((sum, hours) => sum + hours, 0);
+            const averageHours = (totalHours / learningHours.length).toFixed(1);
+            
+            // Find specific items
+            const hasJavaScript = codingSkills.includes("JavaScript");
+            const skillPosition = codingSkills.indexOf("JavaScript");
+            
+            const result = `
+                <h3>📋 Arrays Deep Dive</h3>
+                <p><strong>Current Skills (${codingSkills.length}):</strong></p>
+                <div style="margin: 10px 0;">${skillsWithProgress.join(" | ")}</div>
+                
+                <p><strong>Future Skills (${futureSkills.length}):</strong></p>
+                <div style="margin: 10px 0;">${advancedSkills.join(" | ")}</div>
+                
+                <p><strong>Learning Stats:</strong></p>
+                <ul>
+                    <li>Total learning hours tracked: ${totalHours} hours</li>
+                    <li>Average daily hours: ${averageHours} hours</li>
+                    <li>JavaScript mastery: ${hasJavaScript ? "In Progress! 🔥" : "Not started"}</li>
+                    <li>JavaScript is skill #${skillPosition + 1} in your journey</li>
+                </ul>
+                
+                <p><strong>All Skills Combined (${allSkills.length} total):</strong></p>
+                <div style="font-size: 12px; opacity: 0.8;">${allSkills.join(" → ")}</div>
+                
+                <p class="highlight">🚀 Arrays let you manage lists of data like a pro!</p>
+            `;
+            
+            document.getElementById('output').innerHTML = result;
+            
+            if (!skillsLearned.includes("Arrays")) {
+                skillsLearned.push("Arrays");
+            }
+        }
+        
+        function practiceLoops() {
+            console.log("🔄 PRACTICING LOOPS!");
+            
+            let loopResults = [];
+            
+            // 1. For loop - counting up
+            loopResults.push("<strong>For Loop (Counting Days):</strong>");
+            for (let day = 1; day <= 7; day++) {
+                loopResults.push(`Day ${day}: Code for ${day + 2} hours`);
+            }
+            
+            loopResults.push("<br><strong>While Loop (Skill Building):</strong>");
+            
+            // 2. While loop - skill progression
+            let skillLevel = 1;
+            let experience = 0;
+            while (skillLevel <= 5) {
+                experience += skillLevel * 10;
+                loopResults.push(`Level ${skillLevel}: ${experience} XP earned`);
+                skillLevel++;
+            }
+            
+            loopResults.push("<br><strong>For...of Loop (Daily Tasks):</strong>");
+            
+            // 3. For...of loop - iterating arrays
+            const dailyTasks = ["Review yesterday's code", "Learn new concept", "Build project", "Commit to GitHub"];
+            for (const task of dailyTasks) {
+                loopResults.push(`✅ ${task}`);
+            }
+            
+            loopResults.push("<br><strong>Array.forEach (Future Goals):</strong>");
+            
+            // 4. forEach method
+            const goals = ["Master React", "Build full-stack app", "Get developer job", "Help others learn"];
+            goals.forEach((goal, index) => {
+                loopResults.push(`Goal ${index + 1}: ${goal} 🎯`);
+            });
+            
+            const result = `
+                <h3>🔄 Loops Mastery</h3>
+                <div style="line-height: 1.6;">
+                    ${loopResults.join('<br>')}
+                </div>
+                <p class="highlight">💡 Loops let your code work with hundreds of items effortlessly!</p>
+                <p>🎮 You just ran ${loopResults.length} lines of automated code!</p>
+            `;
+            
+            document.getElementById('output').innerHTML = result;
+            
+            if (!skillsLearned.includes("Loops")) {
+                skillsLearned.push("Loops");
+            }
+        }
+        
+        function buildGoalTracker() {
+            console.log("🎯 BUILDING GOAL TRACKER!");
+            
+            // Goal tracking system
+            const goals = [
+                { name: "Learn JavaScript Basics", completed: true, dueDay: 7 },
+                { name: "Build Interactive Webpage", completed: true, dueDay: 7 },
+                { name: "Master Arrays and Loops", completed: false, dueDay: 14 },
+                { name: "Learn React Components", completed: false, dueDay: 21 },
+                { name: "Build Avatar Generator", completed: false, dueDay: 60 },
+                { name: "Launch Full App", completed: false, dueDay: 90 }
+            ];
+            
+            // Calculate progress
+            const completedGoals = goals.filter(goal => goal.completed);
+            const upcomingGoals = goals.filter(goal => !goal.completed && goal.dueDay <= currentDay + 7);
+            const totalProgress = Math.round((completedGoals.length / goals.length) * 100);
+            
+            // Generate progress visualization
+            let progressBar = "";
+            for (let i = 0; i < 10; i++) {
+                progressBar += i < (totalProgress / 10) ? "🟩" : "⬜";
+            }
+            
+            const result = `
+                <h3>🎯 Personal Goal Tracker</h3>
+                
+                <div style="font-size: 18px; margin: 15px 0;">
+                    Progress: ${progressBar} ${totalProgress}%
+                </div>
+                
+                <p><strong>✅ Completed Goals (${completedGoals.length}):</strong></p>
+                ${completedGoals.map(goal => `<div>✅ ${goal.name} (Day ${goal.dueDay})</div>`).join('')}
+                
+                <p><strong>🔜 Upcoming This Week (${upcomingGoals.length}):</strong></p>
+                ${upcomingGoals.map(goal => `<div>⏰ ${goal.name} (Due: Day ${goal.dueDay})</div>`).join('')}
+                
+                <p><strong>📊 Your Stats:</strong></p>
+                <ul>
+                    <li>Goals completed: ${completedGoals.length}/${goals.length}</li>
+                    <li>Success rate: ${totalProgress}%</li>
+                    <li>Days active: ${currentDay}</li>
+                    <li>Current focus: ${upcomingGoals[0]?.name || "All caught up!"}</li>
+                </ul>
+                
+                <p class="highlight">🚀 You're ${totalProgress >= 50 ? "crushing" : "building momentum on"} your coding journey!</p>
+            `;
+            
+            document.getElementById('output').innerHTML = result;
+            
+            if (!skillsLearned.includes("Goal Tracking")) {
+                skillsLearned.push("Goal Tracking");
+            }
+        }
+        
+        function showProgress() {
+            const progressPercentage = (currentDay / totalDays) * 100;
+            const skillsToday = skillsLearned.filter(skill => 
+                ["Functions", "Arrays", "Loops", "Goal Tracking"].includes(skill)
+            ).length;
+            
+            const result = `
+                <h3>📊 Your Learning Progress</h3>
+                <p><strong>Journey Progress:</strong> Day ${currentDay} of ${totalDays} (${progressPercentage.toFixed(1)}%)</p>
+                <p><strong>Skills Mastered:</strong> ${skillsLearned.length} total</p>
+                <div style="margin: 10px 0;">
+                    ${skillsLearned.map(skill => `<span style="background: rgba(78,205,196,0.3); padding: 2px 8px; border-radius: 12px; margin: 2px; display: inline-block;">${skill}</span>`).join('')}
+                </div>
+                <p><strong>Today's New Skills:</strong> ${skillsToday}</p>
+                <p><strong>Tomorrow's Focus:</strong> DOM Manipulation & Events</p>
+                <p class="highlight">🎉 You're building real developer skills every single day!</p>
+            `;
+            
+            document.getElementById('output').innerHTML = result;
+        }
+        
+        // Auto-welcome message
+        setTimeout(() => {
+            document.getElementById('output').innerHTML = `
+                <h3>👋 Welcome to Day 2!</h3>
+                <p>Yesterday you learned the basics - today we're building REAL programming skills!</p>
+                <p><strong>Today's Mission:</strong> Master the core building blocks that every developer uses daily.</p>
+                <p>🎮 Click the buttons above to start your Day 2 adventure!</p>
+                <div style="margin-top: 15px; font-size: 14px; opacity: 0.8;">
+                    Tip: Keep your browser console open (Cmd+Option+I) to see extra details!
+                </div>
+            `;
+        }, 1000);
+    </script>
+</body>
+</html>
